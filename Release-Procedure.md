@@ -1,11 +1,5 @@
 This page outlines basic procedures for creating a new mosviz release.
-## Preliminaries
 
-Several thing should be in place before you begin the release procedure:
-
-1. Create a PyPi account at https://pypi.org/account/register/. Someone will need to add you as either an owner or maintainer of the `mosviz` project.
-
-2. Create a PGP key pair if you don't have one already. The [instructions](http://docs.astropy.org/en/stable/development/releasing.html#key-signing-info) provided by Astropy are quite detailed and useful. It is considered good practice to sign both the releases themselves and the tags associated with releases. In order for the tags to be verified by GitHub, you should register your public pgp key here: https://github.com/settings/keys.
 
 ## Releasing a new major or minor version
 
@@ -15,19 +9,19 @@ For the purposes of this tutorial, we will assume that we are releasing version 
 
 1. From tip of `master`, create a new branch for the 1.0 release series:
 
-`$ git checkout -b 1.0.x master`
+`$ git checkout -b v1.0.x master`
 
-If we were packaging a minor version release, say 1.2 for example, we would create a `1.2.x` branch instead.
+If we were packaging a minor version release, say 1.2 for example, we would create a `v1.2.x` branch instead.
 
 2. Tag the release candidate:
 
-`$ git tag -s 1.0.0rc -m "Tagging v1.0.0 release candidate"`
+`$ git tag -s v1.0.0rc -m "Tagging v1.0.0 release candidate"`
 
-3. Push the new `1.0.x` branch to `spacetelescope/mosviz` and also the `1.0.0rc` tag (this step will depend on the way your remotes are named):
+3. Push the new `v1.0.x` branch to `spacetelescope/mosviz` and also the `v1.0.0rc` tag (this step will depend on the way your remotes are named):
 
-`$ git push stsci 1.0.x 1.0.0rc`
+`$ git push stsci v1.0.x v1.0.0rc`
 
-4. Create a PR from `1.0.x` into `stable`. Wait for CI to complete Do **NOT** delete the `1.0.x` branch once the PR is merged. It will be useful later.
+4. Create a PR from `v1.0.x` into `stable`. Wait for CI to complete Do **NOT** delete the `v1.0.x` branch once the PR is merged. It will be useful later.
 
 5. Once CI passes, merge the PR and update your local version of the `stable` branch:
 
@@ -91,7 +85,7 @@ Now that the package has been tested, and any bugs have been resolved, it is tim
 
 1. Tag the commit on `stable` corresponding to the actual release:
 
-`$ git tag -s 1.0.0 -m "Tagging v1.0.0 release"`
+`$ git tag -s v1.0.0 -m "Tagging v1.0.0 release"`
 
 2. Create a pgp signature for the package:
 
@@ -111,7 +105,7 @@ Hooray, your package is published! That wasn't too terrifying, right? Now there 
 
 1. Publish the tag you created for the 1.0.0 release:
 
-`$ git push stsci 1.0.0`
+`$ git push stsci v1.0.0`
 
 2. Bump the version in `setup.py to an unreleased version (`1.0.1dev` in the case of this example) and commit.
 
@@ -140,12 +134,22 @@ It is likely that bugs will reported after new features have already been added 
 1. A bug is reported by a user of the released 1.0.0 package.
 2. You create a branch that fixes the bug and you open a PR against `master`. This fixes the bug for all future releases.
 3. You also need to fix the bug for version 1.0.1. In this author's humble opinion, the best way to do this is to follow these steps:
-    1. Create a separate branch based on the current release branch: `$ git checkout -b bugfix-backport 1.0.x`
+    1. Create a separate branch based on the current release branch: `$ git checkout -b bugfix-backport v1.0.x`
     2. Cherry-pick the commits that fix the bug onto the new branch. Some careful conflict resolution may be required.
-    3. Open a PR merging the backport branch into `1.0.x`
+    3. Open a PR merging the backport branch into `v1.0.x`
 
-If you follow these steps every time that you fix a bug that affects a released version, then creating a bugfix release will be easy. You simply need to tag the release candidate on `1.0.x`, then create a PR from `1.0.x` to `stable`. The rest of the steps, starting at #5 under [Preparing the release branches](Release-Procedures#preparing-the-release-branches) should be the same. Just make sure to update the version and change log accordingly.
+If you follow these steps every time that you fix a bug that affects a released version, then creating a bugfix release will be easy. You simply need to tag the release candidate on `v1.0.x`, then create a PR from `v1.0.x` to `stable`. The rest of the steps, starting at #5 under [Preparing the release branches](Release-Procedures#preparing-the-release-branches) should be the same. Just make sure to update the version and change log accordingly.
 
 ### Releasing for conda
 
 Once the package has been released to PyPi, it is time to update the relevant conda recipes. At the very least this will include `astroconda`, but it may also include `conda-forge`.
+
+## Preliminaries
+
+[Moved to the bottom as these should already be done]
+
+Several thing should be in place before you begin the release procedure:
+
+1. Create a PyPi account at https://pypi.org/account/register/. Someone will need to add you as either an owner or maintainer of the `mosviz` project.
+
+2. Create a PGP key pair if you don't have one already. The [instructions](http://docs.astropy.org/en/stable/development/releasing.html#key-signing-info) provided by Astropy are quite detailed and useful. It is considered good practice to sign both the releases themselves and the tags associated with releases. In order for the tags to be verified by GitHub, you should register your public pgp key here: https://github.com/settings/keys.
